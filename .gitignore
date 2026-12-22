@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+launcher.log
+launcher/ruffle/
+launcher/profile/
+launcher/native/bin/
+.idea/
+.vs/

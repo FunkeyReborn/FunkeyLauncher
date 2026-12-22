@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FunkeyReborn - Multiplayer</title>
+<link rel="icon" href="/icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px/1.4 "Segoe UI",system-ui,sans-serif;color:#3b2a14;background:linear-gradient(#7cc8f5,#bfe6fb 55%,#8fd06a 55%,#5fae45);display:flex;align-items:center;justify-content:center}
+.card{position:relative;width:min(720px,94vw);background:#f7e9c4;border:5px solid #7a4e22;border-radius:22px;padding:22px 26px;box-shadow:0 10px 0 #5a3814,0 18px 40px #0004}
+h1{margin:0 0 4px;font-size:30px;color:#fff;-webkit-text-stroke:7px #1b2a4a;paint-order:stroke fill;letter-spacing:.5px}
+.sub{margin:0 0 14px;color:#6b4a22}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{flex:1;padding:10px;border:3px solid #7a4e22;border-radius:12px;background:#ecd7a0;font-weight:700;cursor:pointer;color:#5a3814}.tab.on{background:#ff9a2e;color:#fff;text-shadow:0 2px 0 #b35f00}
+label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;padding:9px 11px;border:3px solid #7a4e22;border-radius:10px;font-size:16px;background:#fffaf0}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button.go{margin-top:14px;width:100%;padding:13px;border:3px solid #a85a00;border-radius:14px;background:#ff9a2e;color:#fff;font-size:19px;font-weight:800;cursor:pointer;text-shadow:0 2px 0 #b35f00;box-shadow:0 4px 0 #a85a00}
+button.go:active{transform:translateY(3px);box-shadow:0 1px 0 #a85a00}button.small{padding:7px 12px;border:3px solid #7a4e22;border-radius:10px;background:#ecd7a0;font-weight:700;cursor:pointer}
+.srv{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:3px solid #7a4e22;border-radius:12px;background:#fffaf0;cursor:pointer}.srv:hover{background:#fff1cc}
+.srv b{flex:1}.msg{margin-top:10px;min-height:22px;font-weight:700}.err{color:#b3261e}.ok{color:#1e7a2e}.hint{font-size:14px;color:#6b4a22}
+.pane{display:none}.pane.on{display:block}code{background:#ecd7a0;padding:2px 6px;border-radius:6px}
+</style></head><body><div class="card">
+<div id="x" style="display:none;position:absolute;right:18px;top:12px;cursor:pointer;font:700 22px sans-serif;color:#7a4e22">\u2715</div><h1 id="t">Multiplayer</h1><p class="sub" id="sub"></p>
+<div id="cur" class="hint" style="font-weight:700;margin-bottom:8px"></div><div class="tabs"><div class="tab on" data-p="single" id="ts"></div><div class="tab" data-p="join" id="tj"></div></div>
+<div class="pane" id="p-join">
+ <div style="display:flex;justify-content:space-between;align-items:center"><b id="lan"></b><button class="small" id="scan"></button></div>
+ <div id="list"></div><div class="hint" id="none"></div>
+ <label id="laddr"></label><input id="addr" placeholder="192.168.1.20:7777" autocomplete="off">
+ <label id="lpw"></label><input id="pw" type="password" autocomplete="off">
+ <button class="go" id="gj"></button>
+</div>
+<div class="pane on" id="p-single"><p id="stxt"></p><button class="go" id="gs"></button></div>
+<div class="msg" id="msg"></div></div>
+<script>
+const L={en:{t:"Multiplayer",sub:"Your game always runs on its own local server. You can also join somebody else's server.",j:"Join a server",s:"Local server",lan:"Games on this network",scan:"Refresh",none:"No game found automatically. Ask the host for their address.",addr:"Address (IP:port)",pw:"Password (if any)",gj:"Join",st:"Default: the built-in server of this game. Accounts, friends, FunkeyBot and saved profile stay on this PC.",gs:"Use the local server",scanning:"Searching...",players:"players",lock:"password",e:{password:"Wrong or missing password.",full:"The server is full.",banned:"You are banned from this server.",version:"Different version of FunkeyReborn.",unreachable:"Cannot reach the server. Check the address, the port and the host's firewall.",timeout:"The server did not answer in time.",bad:"Invalid address or reply."},ok:"Connected! Starting...",found:"Server found: "},
+fr:{t:"Multijoueur",sub:"Ton jeu utilise toujours son propre serveur local. Tu peux aussi rejoindre le serveur de quelqu'un d'autre.",j:"Rejoindre",s:"Serveur local",lan:"Parties sur ce r\u00e9seau",scan:"Actualiser",none:"Aucune partie trouv\u00e9e automatiquement. Demandez son adresse \u00e0 l'h\u00f4te.",addr:"Adresse (IP:port)",pw:"Mot de passe (si besoin)",gj:"Rejoindre",st:"Par d\u00e9faut : le serveur int\u00e9gr\u00e9 au jeu. Comptes, amis, FunkeyBot et profil restent sur ce PC.",gs:"Utiliser le serveur local",scanning:"Recherche...",players:"joueurs",lock:"mot de passe",e:{password:"Mot de passe incorrect ou manquant.",full:"Le serveur est plein.",banned:"Vous \u00eates banni de ce serveur.",version:"Version de FunkeyReborn diff\u00e9rente.",unreachable:"Serveur injoignable. V\u00e9rifiez l'adresse, le port et le pare-feu de l'h\u00f4te.",timeout:"Le serveur n'a pas r\u00e9pondu.",bad:"Adresse ou r\u00e9ponse invalide."},ok:"Connect\u00e9 ! D\u00e9marrage...",found:"Serveur trouv\u00e9 : "},
+es:{t:"Multijugador",sub:"Tu juego siempre usa su propio servidor local. Tambi\u00e9n puedes unirte al servidor de otra persona.",j:"Unirse",s:"Servidor local",lan:"Partidas en esta red",scan:"Actualizar",none:"No se encontr\u00f3 ninguna partida. Pide la direcci\u00f3n al anfitri\u00f3n.",addr:"Direcci\u00f3n (IP:puerto)",pw:"Contrase\u00f1a (si hay)",gj:"Unirse",st:"Por defecto: el servidor integrado del juego. Cuentas, amigos, FunkeyBot y perfil quedan en este PC.",gs:"Usar el servidor local",scanning:"Buscando...",players:"jugadores",lock:"contrase\u00f1a",e:{password:"Contrase\u00f1a incorrecta o ausente.",full:"El servidor est\u00e1 lleno.",banned:"Est\u00e1s vetado en este servidor.",version:"Versi\u00f3n distinta de FunkeyReborn.",unreachable:"No se puede llegar al servidor. Revisa direcci\u00f3n, puerto y firewall.",timeout:"El servidor no respondi\u00f3.",bad:"Direcci\u00f3n o respuesta no v\u00e1lida."},ok:"\u00a1Conectado! Iniciando...",found:"Servidor encontrado: "},
+de:{t:"Mehrspieler",sub:"Dein Spiel nutzt immer seinen eigenen lokalen Server. Du kannst auch dem Server von jemand anderem beitreten.",j:"Beitreten",s:"Lokaler Server",lan:"Spiele in diesem Netzwerk",scan:"Aktualisieren",none:"Kein Spiel automatisch gefunden. Frag den Host nach der Adresse.",addr:"Adresse (IP:Port)",pw:"Passwort (falls n\u00f6tig)",gj:"Beitreten",st:"Standard: der eingebaute Server des Spiels. Konten, Freunde, FunkeyBot und Profil bleiben auf diesem PC.",gs:"Lokalen Server nutzen",scanning:"Suche...",players:"Spieler",lock:"Passwort",e:{password:"Passwort falsch oder fehlt.",full:"Der Server ist voll.",banned:"Du bist auf diesem Server gesperrt.",version:"Andere FunkeyReborn-Version.",unreachable:"Server nicht erreichbar. Pr\u00fcfe Adresse, Port und Firewall.",timeout:"Der Server antwortet nicht.",bad:"Ung\u00fcltige Adresse oder Antwort."},ok:"Verbunden! Start...",found:"Server gefunden: "}};
+const X={en:{cur:"Connected to: ",loc:"local server",note:"The game restarts its connection after a change.",bad:"Last saved server was unreachable: local server used."},fr:{cur:"Connect\u00e9 \u00e0 : ",loc:"serveur local",note:"Le jeu recharge sa connexion apr\u00e8s un changement.",bad:"Le dernier serveur enregistr\u00e9 \u00e9tait injoignable : serveur local utilis\u00e9."},es:{cur:"Conectado a: ",loc:"servidor local",note:"El juego recarga su conexi\u00f3n tras un cambio.",bad:"El \u00faltimo servidor guardado no respondi\u00f3: se usa el local."},de:{cur:"Verbunden mit: ",loc:"lokaler Server",note:"Das Spiel l\u00e4dt die Verbindung nach einer \u00c4nderung neu.",bad:"Der zuletzt gespeicherte Server war nicht erreichbar: lokaler Server wird benutzt."}};
+const lang=(navigator.language||'en').slice(0,2),T=L[lang]||L.en,U=X[lang]||X.en,EMB=window!==window.top,$=i=>document.getElementById(i);
+const set=(i,t)=>$(i).textContent=t;
+set('t',T.t);set('sub',T.sub);set('tj',T.j);set('ts',T.s);set('lan',T.lan);set('scan',T.scan);set('none',T.none);set('laddr',T.addr);set('lpw',T.pw);set('gj',T.gj);set('stxt',T.st);set('gs',T.gs);document.title='FunkeyReborn - '+T.t;
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));t.classList.add('on');$('p-'+t.dataset.p).classList.add('on');msg('')});
+function msg(t,c){const m=$('msg');m.textContent=t;m.className='msg '+(c||'')}
+const post=(a,b)=>fetch('/__mp/'+a,{method:'POST',body:JSON.stringify(b||{})}).then(r=>r.json());
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+async function scan(){set('none',T.scanning);$('list').innerHTML='';try{const d=await (await fetch('/__mp/discover')).json();
+ $('list').innerHTML=d.servers.map(s=>'<div class="srv" data-a="'+esc(s.host+':'+s.port)+'" data-l="'+(s.password?1:0)+'"><b>'+esc(s.name)+'</b><span>'+s.players+'/'+s.max+' '+T.players+'</span>'+(s.password?'<span>\u{1F512}</span>':'')+'<span class="hint">'+esc(s.host)+'</span></div>').join('');
+ set('none',d.servers.length?'':T.none);document.querySelectorAll('.srv').forEach(e=>e.onclick=()=>{$('addr').value=e.dataset.a;$('pw').focus()})}catch(e){set('none',T.none)}}
+$('scan').onclick=scan;scan();
+const done=()=>EMB?parent.postMessage('fk-reload','*'):(location.href='/');
+const go=()=>{msg(T.ok,'ok');setTimeout(done,700)};
+$('gj').onclick=async()=>{msg('...');const r=await post('join',{address:$('addr').value,password:$('pw').value});r.ok?go():msg(T.e[r.error]||T.e.bad,'err')};
+$('gs').onclick=async()=>{await post('single');EMB?parent.postMessage('fk-reload','*'):(location.href='/')};
+$('x').style.display=EMB?'block':'none';$('x').onclick=()=>parent.postMessage('fk-close','*');
+async function refresh(){try{const d=await post('state');const t=d.mode==='join'?d.join.host+':'+d.join.port:U.loc;
+ set('cur',U.cur+t+(d.error?'  \u26A0 '+U.bad:''));const sv=d.saved||{};if(sv.server&&sv.server!=='local'&&!$('addr').value)$('addr').value=sv.server}catch(e){}}
+refresh();
+$('addr').onkeydown=$('pw').onkeydown=e=>{if(e.key==='Enter')$('gj').click()};
+</script></body></html>
