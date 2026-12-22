@@ -52,7 +52,7 @@ bash build.sh
 sha256sum -c ../../CHECKSUMS.txt   # run from launcher/native/bin
 ```
 
-A different Go version may produce different bytes. The files then still work, but they will not match `CHECKSUMS.txt`.
+`build.sh` passes `-trimpath` and `-buildvcs=false` so that the result does not depend on the folder or on git. A different Go version may produce different bytes. The files then still work, but they will not match `CHECKSUMS.txt`.
 
 ## Run the launcher from source
 
