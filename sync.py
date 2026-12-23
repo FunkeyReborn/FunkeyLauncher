@@ -34,6 +34,7 @@ def main():
         if not os.path.exists(os.path.join(src, need)):
             sys.exit('not a FunkeyReborn checkout: missing ' + need)
     copy_tree(os.path.join(src, 'launcher'), os.path.join(HERE, 'launcher'))
+    copy_tree(os.path.join(src, 'lang'), os.path.join(HERE, 'lang'))
     copy_tree(os.path.join(src, 'core'), os.path.join(HERE, 'core'))
     os.makedirs(os.path.join(HERE, 'server'), exist_ok=True)
     for f in SERVER:
