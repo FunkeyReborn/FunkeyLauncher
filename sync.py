@@ -10,7 +10,7 @@ import hashlib, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKIP_DIRS = {'__pycache__', 'bin', 'ruffle', 'profile', '.git'}
 SKIP_FILES = {'launcher.log'}
-SERVER = ['chat.py', 'fkplugins.py', 'mpgames.py', 'mpnet.py', 'mpserver.py', 'trunk.py', 'trunk_catalog.json']
+SERVER = ['chat.py', 'fkplugins.py', 'levels.py', 'mpgames.py', 'mpnet.py', 'mpserver.py', 'trunk.py', 'trunk_catalog.json']
 
 
 def copy_tree(src, dst):
