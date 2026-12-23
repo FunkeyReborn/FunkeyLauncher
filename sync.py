@@ -2,7 +2,7 @@
 
     py sync.py <path to the FunkeyReborn repository>
 
-Copies launcher/, core/ and the server modules the launcher imports, and rewrites CHECKSUMS.txt from the
+Copies launcher/, lang/, packs/, core/ and the server modules the launcher imports, and rewrites CHECKSUMS.txt from the
 starters in launcher/native/bin of that checkout. FunkeyReborn stays the source of truth.
 """
 import hashlib, os, shutil, sys
@@ -34,7 +34,8 @@ def main():
         if not os.path.exists(os.path.join(src, need)):
             sys.exit('not a FunkeyReborn checkout: missing ' + need)
     copy_tree(os.path.join(src, 'launcher'), os.path.join(HERE, 'launcher'))
-    copy_tree(os.path.join(src, 'lang'), os.path.join(HERE, 'lang'))
+    for d in ('lang', 'packs'):
+        copy_tree(os.path.join(src, d), os.path.join(HERE, d))
     copy_tree(os.path.join(src, 'core'), os.path.join(HERE, 'core'))
     os.makedirs(os.path.join(HERE, 'server'), exist_ok=True)
     for f in SERVER:
